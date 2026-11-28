@@ -1,25 +1,21 @@
+
 extends layout
 
 block content
-  h1= title
-  p  #{title}
-  
-  button(type="button", class="btn btn-secondary", onclick="reduce()") Press me
+  if (!user)
+    h2 Welcome to the Juice Collection App
 
-  div(id="use") take some away
+    a(href="/login") Login
+    br
+    a(href="/register") Register
+    br
+    a(href="/juices") View Juices
 
-  script. 
-    let current = 11;
-    let quantity = 2;
+  if (user)
+    h2 Welcome!
 
-    function reduce() {
-      current -= quantity;
+    p You are currently logged in as #{user.username}
 
-      if (current < 0){
-        current = 0;
-      }
-      document.getElementById("use").textContent = `reduced by ${quantity} to ${current}`;
-    }
-
-
-    
+    a(href="/juices") Take me to Juices
+    br
+    a(href="/logout") Logout
