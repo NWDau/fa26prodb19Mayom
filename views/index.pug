@@ -1,21 +1,13 @@
-
 extends layout
 
 block content
   if (!user)
-    h2 Welcome to the Juice Collection App
-
     a(href="/login") Login
     br
     a(href="/register") Register
-    br
-    a(href="/juices") View Juices
 
   if (user)
-    h2 Welcome!
-
     p You are currently logged in as #{user.username}
-
     a(href="/juices") Take me to Juices
     br
     a(href="/logout") Logout
