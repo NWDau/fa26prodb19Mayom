@@ -2,6 +2,9 @@
 extends layout
 
 block content
+  if message
+    h3(style="color: red")= message
+
   h1= title
 
   form(id='JuiceForm', action="/resource/juices", method="POST")
@@ -24,20 +27,25 @@ block content
     input(type="submit" value="Save Juice")
 
   script.
-    document.forms['JuiceForm'].addEventListener('submit', (event) => {
+    document.forms['JuiceForm'].addEventListener('submit', async (event) => {
       event.preventDefault();
 
-      fetch(event.target.action, {
-        method: 'POST',
-        body: new URLSearchParams(new FormData(event.target))
-      }).then((resp) => {
+      try {
+        const resp = await fetch(event.target.action, {
+          method: 'POST',
+          body: new URLSearchParams(new FormData(event.target))
+        });
+
+        const body = await resp.json();
+
         if (!resp.ok) {
-          throw new Error("Server returned " + resp.status);
+          throw new Error(body.error);
         }
-        return resp.json();
-      }).then((body) => {
-        alert("Save succeeded");
-      }).catch((error) => {
-        alert("Save failed: " + error);
-      });
+
+        alert(body.message);
+        window.location.href = '/juices';
+
+      } catch (error) {
+        alert("Save failed: " + error.message);
+      }
     });

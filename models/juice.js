@@ -8,7 +8,11 @@ var juiceSchema = new mongoose.Schema({
         min: 100,
         max: 2000
     },    
-    sugarContent: Number,
+    sugarContent: {
+        type: Number,
+        min: 0, 
+        max: 100
+    },
     brand: String
 });
 

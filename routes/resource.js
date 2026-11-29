@@ -6,6 +6,16 @@ var router = express.Router();
 var api_controller = require('../controllers/api');
 var juice_controller = require('../controllers/juice');
 
+
+const secured = (req, res, next) => {
+    if (req.user) {
+        return next();
+    }
+
+    res.redirect("/login");
+};
+
+
 /// API ROUTE ///
 
 // GET resources base.

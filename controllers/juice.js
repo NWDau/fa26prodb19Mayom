@@ -71,22 +71,35 @@ exports.juice_create_Page = function(req, res) {
 };
 
 
-// Handle Juice create on POST
+// Handle Juice creation on POST
 exports.juice_create_post = async function(req, res) {
     let document = new Juice();
+
     document.flavor = req.body.flavor;
     document.volume = req.body.volume;
     document.sugarContent = req.body.sugarContent;
     document.brand = req.body.brand;
-    try{
+
+    try {
         await document.save();
-        res.redirect('/juices');
-    } catch(err){
-        res.status(500);
-        res.send(`{"error": ${err}}`);
+
+        res.status(201).json({
+            message: "Juice created successfully"
+        });
+
+    } catch(err) {
+        console.log(err);
+
+        const errorMessages = Object.values(err.errors || {})
+            .map(error => error.message);
+
+        res.status(400).json({
+            error: errorMessages.length
+                ? errorMessages.join(', ')
+                : err.message
+        });
     }
 };
-
 
 // Handle a delete one view with id from query
 exports.juice_delete_Page = async function(req, res) {
